@@ -3,6 +3,7 @@ import {
     getAllPatients,
     getSpecificPatient,
     createNewPatient,
+    deletePatient,
 } from '../db/db.js';
 
 const patientRouter = Router();
@@ -42,6 +43,32 @@ patientRouter.post('/', (request, response, next) => {
         response.status(400).send({
             message: `Failed to create a new patient.`,
         });
+    }
+});
+
+patientRouter.delete('/:patientId', (request, response, next) => {
+    const { patientId } = request.params;
+
+    if (patientId) {
+        const patient = getSpecificPatient(patientId);
+
+        if (patient) {
+            const deleted = deletePatient(patientId);
+
+            if (deleted) {
+                response.status(204).send({
+                    message: `Patient with ID: ${patientId} successfully deleted.`,
+                });
+            } else {
+                response.status(500).send({
+                    message: `Cannot delete patient with ID: ${patientId}.`,
+                });
+            }
+        } else {
+            response.status(404).send({ message: `No patient with ID: ${patientId} found.` });
+        }
+    } else {
+        response.status(400).send({ message: 'Must include patient ID in this request.' });
     }
 });
 

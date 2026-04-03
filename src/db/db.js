@@ -61,6 +61,18 @@ const createNewPatient = (patient) => {
     return null;
 };
 
+const deletePatient = (patientId) => {
+    const hasPatient = !!MEDICAL_DATABASE.patients[patientId];
+
+    if (hasPatient) {
+        delete MEDICAL_DATABASE.patients[patientId];
+
+        return true;
+    }
+
+    return false;
+};
+
 const getAllVisits = () => {
     return Object
         .entries(MEDICAL_DATABASE.visits)
@@ -108,6 +120,7 @@ export {
     getAllPatients,
     getSpecificPatient,
     createNewPatient,
+    deletePatient,
     getAllVisits,
     getSpecificVisit,
 };
